@@ -1,0 +1,524 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Malar's Little Birthday World 💜</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, serif;
+  color: #654875;
+  background:
+    radial-gradient(circle at 10% 10%, #fff 0, transparent 25%),
+    linear-gradient(135deg, #fff4f8, #eee4ff, #fff8e9);
+  overflow-x: hidden;
+  text-align: center;
+}
+
+.page {
+  display: none;
+  min-height: 100vh;
+  padding: 65px 20px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  animation: appear 0.8s ease;
+}
+
+.page.active {
+  display: flex;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+  color: #805b9c;
+  font-size: clamp(2rem, 7vw, 3.2rem);
+  margin-bottom: 12px;
+}
+
+h2 {
+  color: #9068a6;
+}
+
+p {
+  line-height: 1.8;
+  font-size: 1.05rem;
+}
+
+.subtitle {
+  color: #987fa5;
+  letter-spacing: 2px;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
+
+button {
+  border: 1px solid #e4c77e;
+  border-radius: 35px;
+  padding: 14px 28px;
+  margin: 12px;
+  color: #654875;
+  background: linear-gradient(135deg, #f8e5a8, #fff2cc);
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 6px 18px #b99a5833;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: translateY(-3px) scale(1.03);
+}
+
+button:focus-visible {
+  outline: 3px solid #805b9c;
+  outline-offset: 4px;
+}
+
+.panel {
+  width: min(100%, 650px);
+  padding: 35px 25px;
+  border: 1px solid #e9d5a5;
+  border-radius: 28px;
+  background: #ffffffbb;
+  box-shadow: 0 12px 35px #8866a322;
+  backdrop-filter: blur(8px);
+}
+
+.crown {
+  font-size: 3rem;
+  animation: sparkle 2s infinite alternate;
+}
+
+@keyframes sparkle {
+  from { transform: rotate(-8deg) scale(1); }
+  to { transform: rotate(8deg) scale(1.12); }
+}
+
+/* Floating decorations */
+.decorations {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 5;
+}
+
+.decorations span {
+  position: absolute;
+  bottom: -60px;
+  font-size: 25px;
+  opacity: 0.75;
+  animation: floatUp 16s linear infinite;
+}
+
+.decorations span:nth-child(1) { left: 5%; animation-delay: 0s; }
+.decorations span:nth-child(2) { left: 18%; animation-delay: 4s; }
+.decorations span:nth-child(3) { left: 32%; animation-delay: 8s; }
+.decorations span:nth-child(4) { left: 48%; animation-delay: 2s; }
+.decorations span:nth-child(5) { left: 65%; animation-delay: 6s; }
+.decorations span:nth-child(6) { left: 80%; animation-delay: 10s; }
+.decorations span:nth-child(7) { left: 92%; animation-delay: 3s; }
+
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(0); opacity: 0; }
+  15% { opacity: 0.8; }
+  100% { transform: translateY(-115vh) rotate(360deg); opacity: 0; }
+}
+
+/* Cake */
+.cake {
+  position: relative;
+  width: 220px;
+  height: 190px;
+  margin: 35px auto 15px;
+}
+
+.cake-base {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  width: 200px;
+  height: 85px;
+  background: linear-gradient(#eeb8d0, #d98fb7);
+  border-radius: 15px 15px 22px 22px;
+  box-shadow: inset 0 -9px #c97fa7, 0 12px 15px #8866a333;
+}
+
+.cake-top {
+  position: absolute;
+  bottom: 80px;
+  left: 10px;
+  width: 200px;
+  height: 38px;
+  background: #fff0d7;
+  border-radius: 50%;
+  border: 3px solid #e9c6a0;
+}
+
+.candle {
+  position: absolute;
+  bottom: 112px;
+  width: 10px;
+  height: 48px;
+  background: repeating-linear-gradient(
+    45deg, #fff 0 5px, #d9b8ee 5px 10px
+  );
+  border-radius: 4px;
+}
+
+.candle.one { left: 65px; }
+.candle.two { left: 105px; height: 58px; }
+.candle.three { left: 145px; }
+
+.flame {
+  position: absolute;
+  top: -17px;
+  left: 1px;
+  width: 9px;
+  height: 17px;
+  background: #ffc34d;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  box-shadow: 0 0 15px #ffba40;
+  animation: flicker 0.6s infinite alternate;
+}
+
+@keyframes flicker {
+  from { transform: rotate(-45deg) scale(1); }
+  to { transform: rotate(-40deg) scale(1.15); }
+}
+
+.candle.out .flame {
+  display: none;
+}
+
+.cake-plate {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 220px;
+  height: 15px;
+  border-radius: 50%;
+  background: #d7b66b;
+}
+
+/* Compliments */
+.compliments {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+  width: min(100%, 750px);
+  margin-top: 25px;
+}
+
+.card {
+  padding: 24px 18px;
+  border-radius: 22px;
+  border: 1px solid #ead8b2;
+  background: linear-gradient(145deg, #fff, #fff3f8);
+  box-shadow: 0 7px 20px #8866a322;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card .emoji {
+  font-size: 2rem;
+}
+
+.card p {
+  font-size: 0.98rem;
+  margin-bottom: 0;
+}
+
+/* Envelope */
+.envelope {
+  width: min(300px, 85vw);
+  height: 190px;
+  margin: 35px auto;
+  position: relative;
+  background: #e9cde9;
+  border: 2px solid #c7a16a;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 12px 25px #8866a333;
+}
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-left: 148px solid transparent;
+  border-right: 148px solid transparent;
+  border-top: 105px solid #d8b6df;
+  transform-origin: top;
+  transition: transform 0.8s;
+  z-index: 2;
+}
+
+.envelope.open::before {
+  transform: rotateX(180deg);
+}
+
+.envelope::after {
+  content: "💜";
+  position: absolute;
+  top: 65px;
+  left: 0;
+  right: 0;
+  font-size: 2rem;
+  z-index: 3;
+}
+
+.letter {
+  display: none;
+  text-align: left;
+  width: min(100%, 650px);
+  padding: 30px;
+  margin: 20px auto;
+  background: linear-gradient(145deg, #fffdf7, #fff0f6);
+  border: 2px solid #d8b96e;
+  border-radius: 20px;
+  box-shadow: 0 12px 30px #8866a322;
+  line-height: 1.9;
+}
+
+.letter.show {
+  display: block;
+  animation: appear 1s ease;
+}
+
+.signature {
+  text-align: right;
+  color: #9068a6;
+  font-weight: bold;
+  margin-top: 25px;
+}
+
+/* Confetti */
+.confetti {
+  position: fixed;
+  top: -15px;
+  z-index: 20;
+  pointer-events: none;
+  animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+footer {
+  color: #a28cae;
+  font-size: 0.8rem;
+  padding: 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="decorations" aria-hidden="true">
+  <span>🦋</span>
+  <span>✨</span>
+  <span>🌸</span>
+  <span>⭐</span>
+  <span>🦋</span>
+  <span>🌷</span>
+  <span>✨</span>
+</div>
+
+<!-- PAGE 1: WELCOME -->
+<section class="page active" id="welcome">
+  <div class="panel">
+    <div class="crown">👑</div>
+    <p class="subtitle">A little birthday surprise</p>
+    <h1>Hey, Malar! 💜</h1>
+    <p>
+      A tiny magical world has been created just for you.
+      <br>
+      There are sweet wishes
+      and lots of love waiting inside.
+    </p>
+    <p>Are you ready to step into your birthday world? 🦋</p>
+    <button onclick="showPage('cake')">Enter My Birthday World ✨</button>
+  </div>
+  <footer>Made with love and a little fairy dust 🌷</footer>
+</section>
+
+<!-- PAGE 2: CAKE -->
+<section class="page" id="cake">
+  <div class="panel">
+    <p class="subtitle">Make a wish, birthday girl</p>
+    <h1>Happy Birthday girl ! 🎂</h1>
+    <p>It's your beautiful new chapter!</p>
+
+    <div class="cake" aria-label="A birthday cake with three candles">
+      <div class="cake-top"></div>
+      <div class="cake-base"></div>
+      <div class="candle one"><div class="flame"></div></div>
+      <div class="candle two"><div class="flame"></div></div>
+      <div class="candle three"><div class="flame"></div></div>
+      <div class="cake-plate"></div>
+    </div>
+
+    <p id="cakeMessage">Close your eyes, make a wish and blow out the candles! 💫</p>
+    <button id="blowButton" onclick="blowCandles()">Blow Out the Candles 🕯️</button>
+    <button id="nextCake" onclick="showPage('compliments')" hidden>
+      See Your Little wishes 💌
+    </button>
+  </div>
+</section>
+
+<!-- PAGE 3: COMPLIMENTS -->
+<section class="page" id="compliments">
+  <p class="subtitle">A little collection of kind words</p>
+  <h1>sweet wishes🌷</h1>
+  <p>Here are some lovely reminders for your new chapter.</p>
+
+  <div class="compliments">
+    <div class="card"><div class="emoji">🌸</div><h2>Beautiful Soul</h2><p>May your kindness always find its way back to you.</p></div>
+    
+    <div class="card"><div class="emoji">🦋</div><h2>Keep Growing</h2><p>May you keep discovering beautiful things about yourself.</p></div>
+    <div class="card"><div class="emoji">💜</div><h2>Deserving of Love</h2><p>May you always be surrounded by people who value you.</p></div>
+    <div class="card"><div class="emoji">🌟</div><h2>Bright Future</h2><p>May your dreams grow bigger and your courage grow stronger.</p></div>
+    <div class="card"><div class="emoji">🌷</div><h2>Stay Wonderful</h2><p>Never forget that you deserve happiness and good things.</p></div>
+    <div class="card"><div class="emoji">🧁</div><h2>Sweet Moments</h2><p>May life surprise you with countless reasons to smile.</p></div>
+    <div class="card"><div class="emoji">👑</div><h2>Your Own Magic</h2><p>May you always shine in your own beautiful way.</p></div>
+  </div>
+
+  <button onclick="showPage('letterPage')">One Last Little thing💌</button>
+</section>
+
+<!-- PAGE 4: LETTER -->
+<section class="page" id="letterPage">
+  <p class="subtitle">A letter, just for you</p>
+  <h1>Something from the Heart 💜</h1>
+  <p>There's one more little letter waiting for you.</p>
+
+  <div class="envelope" id="envelope" onclick="openLetter()" role="button" tabindex="0" aria-label="Open birthday letter">
+  </div>
+  <p id="envelopeHint">Tap the envelope to open your letter ✨</p>
+
+  <div class="letter" id="birthdayLetter">
+    <h2>Hey Malar, 🌸</h2>
+
+    <p>
+      Happy Birthday! ❤️
+    </p>
+
+    <p>
+      I hope this year brings you lovely memories,
+      unexpected happiness and countless reasons to smile.
+    </p>
+    
+    <p>
+      I hope your days are filled with laughter and more beautiful moments
+    
+    </p>
+
+    <p>
+      Keep smiling, keep growing
+      Wishing you the happiest birthday and an amazing year ahead! 🦋
+    </p>
+
+    <div class="signature">
+      With warm wishes,<br>
+      Rapunzel ❤️
+    </div>
+  </div>
+
+  <button onclick="showPage('welcome')">Visit Your Birthday World Again 🌷</button>
+</section>
+
+<script>
+function showPage(pageId) {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  document.getElementById(pageId).classList.add("active");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function blowCandles() {
+  document.querySelectorAll(".candle").forEach(candle => {
+    candle.classList.add("out");
+  });
+
+  document.getElementById("cakeMessage").textContent =
+    "Yayyy! May all your wishes come true, Malar! 💜✨";
+
+  document.getElementById("blowButton").hidden = true;
+  document.getElementById("nextCake").hidden = false;
+
+  makeConfetti();
+}
+
+function openLetter() {
+  const envelope = document.getElementById("envelope");
+  const letter = document.getElementById("birthdayLetter");
+
+  envelope.classList.add("open");
+  letter.classList.add("show");
+
+  document.getElementById("envelopeHint").textContent =
+    "A little birthday love, just for you 💌";
+
+  makeConfetti();
+}
+
+function makeConfetti() {
+  const symbols = ["✨", "💜", "🌸", "🎉", "⭐", "🦋"];
+
+  for (let i = 0; i < 35; i++) {
+    const piece = document.createElement("span");
+    piece.className = "confetti";
+    piece.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    piece.style.left = Math.random() * 100 + "vw";
+    piece.style.animationDelay = Math.random() * 1.5 + "s";
+    piece.style.fontSize = (14 + Math.random() * 18) + "px";
+
+    document.body.appendChild(piece);
+
+    setTimeout(() => piece.remove(), 4500);
+  }
+}
+
+document.getElementById("envelope").addEventListener("keydown", event => {
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    openLetter();
+  }
+});
+</script>
+
+</body>
+</html>
